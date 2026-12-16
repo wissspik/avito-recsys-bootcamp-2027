@@ -18,8 +18,8 @@ def compute_graph(con,catalog_path=None,history_path=None,req_table="req",output
           GROUP BY 1,2,3,4
         ) SELECT * FROM pairs WHERE strength>0
         QUALIFY row_number() over(partition by anchor_item_id ORDER BY strength DESC,recent DESC,user_id)<= {user_cap}
-    ""","Graph v3: capped anchor users")
-    sql("""CREATE OR REPLACE TABLE graph_profile_groups AS SELECT DISTINCT user_id,microcat_id,region_id FROM graph_anchor_users""","Graph v3: user profiles needed")
+    ""","Graph: capped anchor users")
+    sql("""CREATE OR REPLACE TABLE graph_profile_groups AS SELECT DISTINCT user_id,microcat_id,region_id FROM graph_anchor_users""","Graph: user profiles needed")
     sql(f"""CREATE OR REPLACE TABLE graph_profiles AS
         WITH pairs AS (
           SELECT h.user_id,h.item_id,g.microcat_id,g.region_id,
@@ -30,7 +30,7 @@ def compute_graph(con,catalog_path=None,history_path=None,req_table="req",output
           GROUP BY 1,2,3,4
         ) SELECT * FROM pairs WHERE strength>0
         QUALIFY row_number() over(partition by user_id,microcat_id,region_id ORDER BY strength DESC,recent DESC,item_id)<= {profile_cap}
-    ""","Graph v3: capped profiles and contact events")
+    ""","Graph: capped profiles and contact events")
     sql("""CREATE OR REPLACE TABLE graph_candidates AS
         WITH edges AS (
           SELECT a.anchor_item_id,p.item_id,
@@ -50,5 +50,5 @@ def compute_graph(con,catalog_path=None,history_path=None,req_table="req",output
           WHERE e.strength>0
         ) SELECT *,row_number() over(partition by anchor_item_id ORDER BY score DESC,item_id) AS rank
         FROM norm QUALIFY rank<=200
-    ""","Graph v3: directional co-visitation top200")
-    print(f"Graph v3: {con.execute('SELECT count(*) FROM graph_candidates').fetchone()[0]:,} edges, anchor user cap {user_cap}, profile cap {profile_cap}",flush=True)
+    ""","Graph: directional co-visitation top200")
+    print(f"Graph: {con.execute('SELECT count(*) FROM graph_candidates').fetchone()[0]:,} edges, anchor user cap {user_cap}, profile cap {profile_cap}",flush=True)

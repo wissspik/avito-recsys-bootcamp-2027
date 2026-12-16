@@ -1,4 +1,4 @@
-"""Reproduce the expanded V3 experiment and full submissions from the original parquet files."""
+"""Train, evaluate and export recommendations from the original Parquet files."""
 from __future__ import annotations
 import argparse,json,subprocess,sys
 from pathlib import Path
@@ -20,10 +20,10 @@ def main():
         vals=a.out/"validation";tune=a.out/"tuning"
         for day,n in ((4,8000),(3,8000),(2,6000),(1,3000)):
             fold=vals/f"day{day}"
-            run("make_validation_large.py","--data",a.data,"--out",fold,"--days",day,"--max-queries",n,"--threads",a.threads,"--memory",a.memory)
+            run("temporal_split.py","--data",a.data,"--out",fold,"--days",day,"--max-queries",n,"--threads",a.threads,"--memory",a.memory)
             cut=json.loads((fold/"split.json").read_text())["cutoff_us"]
-            run("large_fast_v3.py","--data",a.data,"--out",fold/"retrieval","--main-only","--graph","--cutoff-us",cut,"--requests-file",fold/"requests.parquet","--pool-output",fold/"pool","--batch",3000,"--threads",a.threads,"--memory",a.memory)
-        run("tune_v3.py","--validation-root",vals,"--out",tune,"--budget",200)
+            run("inference.py","--data",a.data,"--out",fold/"retrieval","--main-only","--graph","--cutoff-us",cut,"--requests-file",fold/"requests.parquet","--pool-output",fold/"pool","--batch",3000,"--threads",a.threads,"--memory",a.memory)
+        run("tuning.py","--validation-root",vals,"--out",tune,"--budget",200)
     settings=json.loads((tune/"tuning.json").read_text())
     weights=settings["selected_config"]
     args=["--data",a.data,"--out",final_dir,"--graph","--batch",5000,"--memory",a.memory,"--threads",a.threads]
@@ -31,9 +31,9 @@ def main():
     for key in ("candidate_budget","graph_user_cap","graph_profile_cap","group_top","loc_top","personal_top"):
         args += ["--"+key.replace("_","-"),settings[key]]
     if settings["selected_backend"]=="catboost":args += ["--ranker-model",tune/"ranker.cbm"]
-    run("large_fast_v3.py",*args)
-    run("large_validate.py","--data",a.data,"--answer",final_dir/"answer.csv","--report",final_dir/"validation_main.json","--memory",a.memory,"--threads",a.threads)
+    run("inference.py",*args)
+    run("validate.py","--data",a.data,"--answer",final_dir/"answer.csv","--report",final_dir/"validation_main.json","--memory",a.memory,"--threads",a.threads)
     if (a.data/"requests_extra.parquet").exists():
-        run("large_validate.py","--data",a.data,"--answer",final_dir/"answer_extra.csv","--extra","--report",final_dir/"validation_extra.json","--memory",a.memory,"--threads",a.threads)
+        run("validate.py","--data",a.data,"--answer",final_dir/"answer_extra.csv","--extra","--report",final_dir/"validation_extra.json","--memory",a.memory,"--threads",a.threads)
     print("Reproduced:",final_dir)
 if __name__=="__main__":main()

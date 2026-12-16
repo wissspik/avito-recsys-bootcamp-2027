@@ -1,9 +1,9 @@
-"""V3: more historic training queries, 200 candidates and richer signals; fixed v2 holdout."""
+"""Tune candidate blending and CatBoost against chronological validation windows."""
 import argparse, gc, json, time
 from pathlib import Path
 import pandas as pd
 import numpy as np
-from ranker_v3 import top_pool,evaluate,fit_ranker,rank_order,BASE
+from ranking import top_pool,evaluate,fit_ranker,rank_order,BASE
 GRID=[(0,5,15),(1.2,2.2,15),(0.4,4,10),(0,3,10),(0,3,20),(0,3,30),(0,5,10),(0,5,20),(0,5,30),(0,8,10),(0,8,20),(0,8,30),(0.6,3,10),(0.6,3,20),(0.6,3,30),(0.6,5,10),(0.6,5,20),(0.6,5,30),(1.2,8,10),(1.2,8,20),(1.2,8,30),(0,10,20),(0,10,40),(1.2,2.2,0)]
 MODEL_GRID=[
 {"iterations":150,"depth":5,"learning_rate":0.1,"l2_leaf_reg":10.0,"loss_function":"PairLogit"},

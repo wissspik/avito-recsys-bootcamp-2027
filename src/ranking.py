@@ -1,4 +1,4 @@
-"""V3 ranking features and deterministic groupwise CatBoost."""
+"""Ranking features and deterministic groupwise CatBoost."""
 from __future__ import annotations
 import numpy as np
 import pandas as pd

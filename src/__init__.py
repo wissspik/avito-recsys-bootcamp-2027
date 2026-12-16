@@ -1,1 +1,1 @@
-"""V4 retrieval, ranking and validation scripts."""
+"""Retrieval, ranking and validation scripts."""

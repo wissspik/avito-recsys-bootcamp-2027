@@ -26,7 +26,7 @@ def main():
     p.add_argument("--location-weight",type=float,default=1.2)
     p.add_argument("--personal-weight",type=float,default=2.2)
     p.add_argument("--graph-weight",type=float,default=3.0)
-    p.add_argument("--graph",action="store_true",help="Optional bounded graph from large_graph.py")
+    p.add_argument("--graph",action="store_true",help="Build a bounded co-visitation graph")
     p.add_argument("--reuse",action="store_true",help="Reuse prepared tables for exactly the same data/settings")
     p.add_argument("--cutoff-us",type=int)
     p.add_argument("--requests-file",type=Path)
@@ -142,7 +142,7 @@ def main():
             SELECT c.item_id,c.microcat_id,c.region_id,c.location_id FROM catalog c
             JOIN (SELECT DISTINCT item_id FROM personal_seeds) s USING(item_id)
             ANTI JOIN anchor_meta a USING(item_id)""")
-        from large_graph_v3 import compute_graph
+        from graph import compute_graph
         if not a.reuse_graph:
             compute_graph(c,cat,hist,req_table="req",output_table="graph_candidates",user_cap=a.graph_user_cap,profile_cap=a.graph_profile_cap)
         else:
@@ -219,7 +219,7 @@ def main():
           {graph_join}"""
     model=None
     if a.ranker_model:
-        from ranker_v3 import load_ranker, rank_pool
+        from ranking import load_ranker, rank_pool
         model=load_ranker(a.ranker_model)
     if a.pool_output:
         a.pool_output.mkdir(parents=True,exist_ok=True)

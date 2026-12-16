@@ -12,12 +12,12 @@ sys.path.insert(0, str(SRC))
 
 
 def run(*args):
-    subprocess.run([sys.executable, '-B', str(SRC / 'large_fast_v3.py'),
+    subprocess.run([sys.executable, '-B', str(SRC / 'inference.py'),
                     *map(str, args)], check=True, stdout=subprocess.DEVNULL)
 
 
 def main():
-    with tempfile.TemporaryDirectory(prefix='i2i-v4-test-') as tmp:
+    with tempfile.TemporaryDirectory(prefix='i2i-test-') as tmp:
         root = Path(tmp)
         data = root / 'data'
         data.mkdir()
@@ -50,14 +50,14 @@ def main():
             assert len(items)==10 and len(set(items))==10 and anchor not in items
             assert all(1<=item<=20 for item in items)
             if row['request_id']=='a': assert 3 not in items
-        from ranker_v3 import features,fit_ranker,rank_pool
+        from ranking import features,fit_ranker,rank_pool
         pool = pd.concat([pd.read_parquet(p) for p in (root/'pool').glob('*.parquet')])
         assert {'multi_signal','multi_total','multi_support'} <= set(features(pool,0,5,15))
         truth = {rid:{int(group.item_id.iloc[-1])} for rid,group in pool.groupby('request_id')}
         model = fit_ranker(pool,truth,(0,5,15),dict(iterations=3,depth=2,learning_rate=0.1))
         assert model is not None
         assert len(rank_pool(model,pool,0,5,15))==20
-    print('PASS: cutoff isolation, batch-independent CSV, legal recommendations, V4 ranker')
+    print('PASS: cutoff isolation, batch-independent CSV, legal recommendations, CatBoost ranker')
 
 
 if __name__ == '__main__':

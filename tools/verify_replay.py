@@ -23,7 +23,7 @@ def main():
     settings = json.loads((run/'tuning/tuning.json').read_text())
     metrics = json.loads((run/'final/metrics_large.json').read_text())
     old = digest(run/'final/answer.csv')
-    cmd = [sys.executable,'-B',str(SRC/'large_fast_v3.py'),
+    cmd = [sys.executable,'-B',str(SRC/'inference.py'),
            '--data',str(args.data.resolve()),'--out',str(run/'final'),
            '--reuse','--reuse-graph','--graph','--only-export-main',
            '--batch','1000','--threads','2','--memory','3GB']

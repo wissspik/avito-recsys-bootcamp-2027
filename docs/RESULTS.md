@@ -11,7 +11,7 @@
 
 Recall@100 после ранжирования: 0.358012. Теоретический oracle NDCG@10 для top-200: 0.400407.
 
-Точная конфигурация: PairLogit, depth=5, iterations=150, learning_rate=0.1, l2_leaf_reg=10, seed=42. Веса смешивания: location=0, personal=8, graph=30. Выбрано после 24 вариантов смешивания и 4 конфигураций ранкера. Полная сетка и результаты: [artifacts/tuning.json](artifacts/tuning.json).
+Точная конфигурация: PairLogit, depth=5, iterations=150, learning_rate=0.1, l2_leaf_reg=10, seed=42. Веса смешивания: location=0, personal=8, graph=30. Выбрано после 24 вариантов смешивания и 4 конфигураций ранкера. Полная сетка и результаты: [artifacts/tuning.json](../artifacts/tuning.json).
 
 ## Скрытый тест платформы
 

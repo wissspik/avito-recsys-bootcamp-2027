@@ -7,11 +7,12 @@ from pathlib import Path
 
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parent
+SRC = Path(__file__).resolve().parents[1] / 'src'
+sys.path.insert(0, str(SRC))
 
 
 def run(*args):
-    subprocess.run([sys.executable, '-B', str(ROOT / 'large_fast_v3.py'),
+    subprocess.run([sys.executable, '-B', str(SRC / 'large_fast_v3.py'),
                     *map(str, args)], check=True, stdout=subprocess.DEVNULL)
 
 

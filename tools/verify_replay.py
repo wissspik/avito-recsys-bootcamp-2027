@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+SRC = Path(__file__).resolve().parents[1] / 'src'
 
 
 def digest(path):
@@ -23,7 +23,7 @@ def main():
     settings = json.loads((run/'tuning/tuning.json').read_text())
     metrics = json.loads((run/'final/metrics_large.json').read_text())
     old = digest(run/'final/answer.csv')
-    cmd = [sys.executable,'-B',str(ROOT/'large_fast_v3.py'),
+    cmd = [sys.executable,'-B',str(SRC/'large_fast_v3.py'),
            '--data',str(args.data.resolve()),'--out',str(run/'final'),
            '--reuse','--reuse-graph','--graph','--only-export-main',
            '--batch','1000','--threads','2','--memory','3GB']
@@ -41,7 +41,7 @@ def main():
     (run/'final/metrics_large.json').write_text(json.dumps(metrics,indent=2),encoding='utf-8')
     result = {'prediction_replay_sha256':new,'identical':True,
               'scope':'Frozen indexes/model; batch and threads changed. Not a second full training run.',
-              'source_sha256':{p.name:digest(p) for p in sorted(ROOT.glob('*.py'))}}
+              'source_sha256':{p.name:digest(p) for p in sorted(SRC.glob('*.py'))}}
     (run/'final/reproducibility.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
     print(json.dumps(result,indent=2))
 

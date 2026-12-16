@@ -1,0 +1,648 @@
+{
+  "selected_config": {
+    "location_weight": 0,
+    "personal_weight": 8,
+    "graph_weight": 30
+  },
+  "candidate_budget": 200,
+  "graph_user_cap": 48,
+  "graph_profile_cap": 48,
+  "group_top": 160,
+  "loc_top": 80,
+  "personal_top": 80,
+  "fusion_trials": [
+    {
+      "config": [
+        0,
+        5,
+        15
+      ],
+      "ndcg@10": 0.09498139909591358,
+      "recall@100": 0.34119152217657917,
+      "recall@200": 0.3984733005937073,
+      "queries": 6000,
+      "hit_queries@200": 2684
+    },
+    {
+      "config": [
+        1.2,
+        2.2,
+        15
+      ],
+      "ndcg@10": 0.08898149810307435,
+      "recall@100": 0.34072194036713166,
+      "recall@200": 0.3987534015515254,
+      "queries": 6000,
+      "hit_queries@200": 2689
+    },
+    {
+      "config": [
+        0.4,
+        4,
+        10
+      ],
+      "ndcg@10": 0.09806655956676161,
+      "recall@100": 0.3283935410313153,
+      "recall@200": 0.3852513664134611,
+      "queries": 6000,
+      "hit_queries@200": 2606
+    },
+    {
+      "config": [
+        0,
+        3,
+        10
+      ],
+      "ndcg@10": 0.09427655206683265,
+      "recall@100": 0.327475979546906,
+      "recall@200": 0.3838884465836934,
+      "queries": 6000,
+      "hit_queries@200": 2596
+    },
+    {
+      "config": [
+        0,
+        3,
+        20
+      ],
+      "ndcg@10": 0.08911484871695526,
+      "recall@100": 0.34728450650469767,
+      "recall@200": 0.40514599344534014,
+      "queries": 6000,
+      "hit_queries@200": 2722
+    },
+    {
+      "config": [
+        0,
+        3,
+        30
+      ],
+      "ndcg@10": 0.0865723552510583,
+      "recall@100": 0.34986920417417794,
+      "recall@200": 0.41272284113468805,
+      "queries": 6000,
+      "hit_queries@200": 2761
+    },
+    {
+      "config": [
+        0,
+        5,
+        10
+      ],
+      "ndcg@10": 0.10056933359120471,
+      "recall@100": 0.33009147638903324,
+      "recall@200": 0.3854504031054326,
+      "queries": 6000,
+      "hit_queries@200": 2605
+    },
+    {
+      "config": [
+        0,
+        5,
+        20
+      ],
+      "ndcg@10": 0.09220145369538581,
+      "recall@100": 0.3480640368523058,
+      "recall@200": 0.4061850927719395,
+      "queries": 6000,
+      "hit_queries@200": 2728
+    },
+    {
+      "config": [
+        0,
+        5,
+        30
+      ],
+      "ndcg@10": 0.08860735063604142,
+      "recall@100": 0.3508104322443534,
+      "recall@200": 0.41307700780135476,
+      "queries": 6000,
+      "hit_queries@200": 2763
+    },
+    {
+      "config": [
+        0,
+        8,
+        10
+      ],
+      "ndcg@10": 0.10544164041653997,
+      "recall@100": 0.33180965820721514,
+      "recall@200": 0.3863945024843146,
+      "queries": 6000,
+      "hit_queries@200": 2611
+    },
+    {
+      "config": [
+        0,
+        8,
+        20
+      ],
+      "ndcg@10": 0.09681226153174037,
+      "recall@100": 0.34950174729001626,
+      "recall@200": 0.40760369180575595,
+      "queries": 6000,
+      "hit_queries@200": 2737
+    },
+    {
+      "config": [
+        0,
+        8,
+        30
+      ],
+      "ndcg@10": 0.09184413973622928,
+      "recall@100": 0.3517982341767206,
+      "recall@200": 0.41458012227946917,
+      "queries": 6000,
+      "hit_queries@200": 2773
+    },
+    {
+      "config": [
+        0.6,
+        3,
+        10
+      ],
+      "ndcg@10": 0.09471517617872731,
+      "recall@100": 0.3265381548715814,
+      "recall@200": 0.3854846997467943,
+      "queries": 6000,
+      "hit_queries@200": 2608
+    },
+    {
+      "config": [
+        0.6,
+        3,
+        20
+      ],
+      "ndcg@10": 0.08910596894263764,
+      "recall@100": 0.3472341614391352,
+      "recall@200": 0.4057405100398567,
+      "queries": 6000,
+      "hit_queries@200": 2729
+    },
+    {
+      "config": [
+        0.6,
+        3,
+        30
+      ],
+      "ndcg@10": 0.08661837424705535,
+      "recall@100": 0.35005372798370177,
+      "recall@200": 0.41258117446802134,
+      "queries": 6000,
+      "hit_queries@200": 2765
+    },
+    {
+      "config": [
+        0.6,
+        5,
+        10
+      ],
+      "ndcg@10": 0.1007960836000413,
+      "recall@100": 0.32870437321443013,
+      "recall@200": 0.38683469974679435,
+      "queries": 6000,
+      "hit_queries@200": 2616
+    },
+    {
+      "config": [
+        0.6,
+        5,
+        20
+      ],
+      "ndcg@10": 0.09210027384781594,
+      "recall@100": 0.34837003100435254,
+      "recall@200": 0.4066672356290823,
+      "queries": 6000,
+      "hit_queries@200": 2734
+    },
+    {
+      "config": [
+        0.6,
+        5,
+        30
+      ],
+      "ndcg@10": 0.08856361703432558,
+      "recall@100": 0.3510522024306888,
+      "recall@200": 0.4131020078013546,
+      "queries": 6000,
+      "hit_queries@200": 2768
+    },
+    {
+      "config": [
+        1.2,
+        8,
+        10
+      ],
+      "ndcg@10": 0.10564932114943083,
+      "recall@100": 0.33032897638903336,
+      "recall@200": 0.3888817403021469,
+      "queries": 6000,
+      "hit_queries@200": 2628
+    },
+    {
+      "config": [
+        1.2,
+        8,
+        20
+      ],
+      "ndcg@10": 0.0966428346203949,
+      "recall@100": 0.35034524144206314,
+      "recall@200": 0.40793787054971736,
+      "queries": 6000,
+      "hit_queries@200": 2744
+    },
+    {
+      "config": [
+        1.2,
+        8,
+        30
+      ],
+      "ndcg@10": 0.09206889493744329,
+      "recall@100": 0.35361331354179987,
+      "recall@200": 0.41315790005724684,
+      "queries": 6000,
+      "hit_queries@200": 2769
+    },
+    {
+      "config": [
+        0,
+        10,
+        20
+      ],
+      "ndcg@10": 0.09978643706206365,
+      "recall@100": 0.35050452506779417,
+      "recall@200": 0.40802035847242263,
+      "queries": 6000,
+      "hit_queries@200": 2739
+    },
+    {
+      "config": [
+        0,
+        10,
+        40
+      ],
+      "ndcg@10": 0.0908425929117109,
+      "recall@100": 0.3511122655157519,
+      "recall@200": 0.41455166477206434,
+      "queries": 6000,
+      "hit_queries@200": 2772
+    },
+    {
+      "config": [
+        1.2,
+        2.2,
+        0
+      ],
+      "ndcg@10": 0.05234248797619391,
+      "recall@100": 0.2095848527309782,
+      "recall@200": 0.32999995280803485,
+      "queries": 6000,
+      "hit_queries@200": 2263
+    }
+  ],
+  "ranker_trials": [
+    {
+      "params": {
+        "iterations": 150,
+        "depth": 5,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 10.0,
+        "loss_function": "PairLogit"
+      },
+      "seconds": 282.78663649999726,
+      "ndcg@10": 0.14218591892861554,
+      "recall@100": 0.3517982341767206,
+      "recall@200": 0.41458012227946917,
+      "queries": 6000,
+      "hit_queries@200": 2773,
+      "reranked_recall@100": 0.38468635780595667
+    },
+    {
+      "params": {
+        "iterations": 200,
+        "depth": 6,
+        "learning_rate": 0.075,
+        "l2_leaf_reg": 10.0,
+        "loss_function": "PairLogit"
+      },
+      "seconds": 346.6577756000006,
+      "ndcg@10": 0.14074748106184104,
+      "recall@100": 0.3517982341767206,
+      "recall@200": 0.41458012227946917,
+      "queries": 6000,
+      "hit_queries@200": 2773,
+      "reranked_recall@100": 0.3839997157443146
+    },
+    {
+      "params": {
+        "iterations": 240,
+        "depth": 7,
+        "learning_rate": 0.06,
+        "l2_leaf_reg": 15.0,
+        "loss_function": "PairLogit"
+      },
+      "seconds": 572.1879524000033,
+      "ndcg@10": 0.14144038088969854,
+      "recall@100": 0.3517982341767206,
+      "recall@200": 0.41458012227946917,
+      "queries": 6000,
+      "hit_queries@200": 2773,
+      "reranked_recall@100": 0.38222102623207227
+    },
+    {
+      "params": {
+        "iterations": 160,
+        "depth": 6,
+        "learning_rate": 0.08,
+        "l2_leaf_reg": 10.0,
+        "loss_function": "YetiRank:mode=NDCG;top=10"
+      },
+      "seconds": 237.93418419999944,
+      "ndcg@10": 0.13629322041997846,
+      "recall@100": 0.3517982341767206,
+      "recall@200": 0.41458012227946917,
+      "queries": 6000,
+      "hit_queries@200": 2773,
+      "reranked_recall@100": 0.37827376261129614
+    }
+  ],
+  "ranker_params": {
+    "iterations": 150,
+    "depth": 5,
+    "learning_rate": 0.1,
+    "l2_leaf_reg": 10.0,
+    "loss_function": "PairLogit"
+  },
+  "selected_backend": "catboost",
+  "tune_best_fusion": {
+    "config": [
+      1.2,
+      8,
+      10
+    ],
+    "ndcg@10": 0.10564932114943083,
+    "recall@100": 0.33032897638903336,
+    "recall@200": 0.3888817403021469,
+    "queries": 6000,
+    "hit_queries@200": 2628
+  },
+  "ranker_retrieval_config": [
+    0,
+    8,
+    30
+  ],
+  "holdout_fusion": {
+    "ndcg@10": 0.09464811546026539,
+    "recall@100": 0.3298475320975322,
+    "recall@200": 0.3890339777181883,
+    "queries": 3000,
+    "hit_queries@200": 1315
+  },
+  "holdout_selected": {
+    "ndcg@10": 0.13971213394525736,
+    "recall@100": 0.3298475320975322,
+    "recall@200": 0.3890339777181883,
+    "queries": 3000,
+    "hit_queries@200": 1315,
+    "reranked_recall@100": 0.35801193343693344
+  },
+  "holdout_full_pool_ceiling": {
+    "recall": 0.43946536144167697,
+    "oracle_ndcg@10": 0.45128804292124286
+  },
+  "holdout_top200_ceiling": {
+    "recall": 0.3890339777181883,
+    "oracle_ndcg@10": 0.40040710935088814
+  },
+  "feature_importance": [
+    {
+      "feature": "item_age",
+      "importance": 14.647906743310777
+    },
+    {
+      "feature": "multi_support",
+      "importance": 8.748522611413025
+    },
+    {
+      "feature": "mixed_score",
+      "importance": 6.397380384910592
+    },
+    {
+      "feature": "graph_signal_relative",
+      "importance": 5.85201828559697
+    },
+    {
+      "feature": "item_view_trend",
+      "importance": 5.72055983298002
+    },
+    {
+      "feature": "pop",
+      "importance": 5.328749378608016
+    },
+    {
+      "feature": "graph_signal_rank",
+      "importance": 4.9348206074804075
+    },
+    {
+      "feature": "personal_rank",
+      "importance": 3.6400519629256998
+    },
+    {
+      "feature": "item_message_share_relative",
+      "importance": 3.4701398368477228
+    },
+    {
+      "feature": "graph_support",
+      "importance": 3.340465069177303
+    },
+    {
+      "feature": "graph_signal",
+      "importance": 3.243579911338991
+    },
+    {
+      "feature": "graph_score_rank",
+      "importance": 2.7876681092225195
+    },
+    {
+      "feature": "pop_relative",
+      "importance": 2.0842733931829613
+    },
+    {
+      "feature": "local",
+      "importance": 2.035174858078801
+    },
+    {
+      "feature": "pop_rank",
+      "importance": 2.032478529438839
+    },
+    {
+      "feature": "item_recent_views",
+      "importance": 2.0115468164181127
+    },
+    {
+      "feature": "item_message_share",
+      "importance": 1.8148348300254427
+    },
+    {
+      "feature": "item_views",
+      "importance": 1.743109896120566
+    },
+    {
+      "feature": "user_group_distinct",
+      "importance": 1.6644062408440659
+    },
+    {
+      "feature": "multi_total",
+      "importance": 1.5189330548430777
+    },
+    {
+      "feature": "personal_relative",
+      "importance": 1.5150880470204464
+    },
+    {
+      "feature": "item_message_share_rank",
+      "importance": 1.5027666393218206
+    },
+    {
+      "feature": "item_favorite_share",
+      "importance": 1.4760695403403044
+    },
+    {
+      "feature": "item_anchor_pop_gap",
+      "importance": 1.4188783440041872
+    },
+    {
+      "feature": "anchor_age",
+      "importance": 1.1959784474226285
+    },
+    {
+      "feature": "user_group_views",
+      "importance": 1.1767185515467908
+    },
+    {
+      "feature": "graph_present",
+      "importance": 1.1738219205719362
+    },
+    {
+      "feature": "multi_signal",
+      "importance": 0.9510409193670166
+    },
+    {
+      "feature": "full_personal_rank",
+      "importance": 0.9169270518617646
+    },
+    {
+      "feature": "item_messages",
+      "importance": 0.7075882928312072
+    },
+    {
+      "feature": "user_item_views",
+      "importance": 0.6629688074303938
+    },
+    {
+      "feature": "graph_forward_support_rank",
+      "importance": 0.6418380172317059
+    },
+    {
+      "feature": "graph_score",
+      "importance": 0.49477034525788866
+    },
+    {
+      "feature": "anchor_views",
+      "importance": 0.4066688087785615
+    },
+    {
+      "feature": "graph_score_relative",
+      "importance": 0.39139803553707314
+    },
+    {
+      "feature": "user_item_fav_age",
+      "importance": 0.3615196880599738
+    },
+    {
+      "feature": "full_personal_relative",
+      "importance": 0.34083523245578573
+    },
+    {
+      "feature": "full_personal",
+      "importance": 0.2806282809684593
+    },
+    {
+      "feature": "personal",
+      "importance": 0.2649760284879425
+    },
+    {
+      "feature": "item_recent_messages",
+      "importance": 0.26201919764064885
+    },
+    {
+      "feature": "previously_favorite",
+      "importance": 0.20897502347655109
+    },
+    {
+      "feature": "item_favorites",
+      "importance": 0.14408318476771292
+    },
+    {
+      "feature": "graph_personal",
+      "importance": 0.1271261346855202
+    },
+    {
+      "feature": "anchor_pop",
+      "importance": 0.09839991853413597
+    },
+    {
+      "feature": "graph_forward_strength",
+      "importance": 0.09605307895039757
+    },
+    {
+      "feature": "user_item_age",
+      "importance": 0.08112437546942436
+    },
+    {
+      "feature": "personal_local",
+      "importance": 0.04443379087739715
+    },
+    {
+      "feature": "candidate_count",
+      "importance": 0.04068394433841309
+    },
+    {
+      "feature": "user_item_favorites",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_group_favorites",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_anchor_gap",
+      "importance": 0.0
+    },
+    {
+      "feature": "graph_contact_support",
+      "importance": 0.0
+    },
+    {
+      "feature": "graph_forward_support",
+      "importance": 0.0
+    },
+    {
+      "feature": "graph_forward_support_relative",
+      "importance": 0.0
+    },
+    {
+      "feature": "previously_seen",
+      "importance": 0.0
+    }
+  ],
+  "protocol": "T-96h and T-72h train; T-48h tune; T-24h holdout; positive-query conditional; current catalog proxy. Recall@100/200 is retrieval before rerank.",
+  "validation_selection": {
+    "cutoff_us": -86401000000,
+    "horizon_end_us": -1000000,
+    "queries": 3000,
+    "positives": 4300,
+    "seed": 42,
+    "selection": "Positive-query conditional, latest known active pre-cutoff view; current catalog proxy."
+  }
+}

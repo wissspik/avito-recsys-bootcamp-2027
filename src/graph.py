@@ -1,15 +1,30 @@
 """Directional, weighted item-to-item candidate retrieval on a common historical cutoff."""
+
 import time
 
-def compute_graph(con,catalog_path=None,history_path=None,req_table="req",output_table="graph_candidates",user_cap=48,profile_cap=48):
-    if min(user_cap,profile_cap)<1:raise ValueError("Invalid graph caps")
-    cutoff=con.execute("SELECT max(event_time_offset_us) FROM history").fetchone()[0] or 0
-    def sql(s,label):
-        t=time.monotonic();print(time.strftime("%H:%M:%S"),label,flush=True)
+
+def compute_graph(
+    con,
+    catalog_path=None,
+    history_path=None,
+    req_table="req",
+    output_table="graph_candidates",
+    user_cap=48,
+    profile_cap=48,
+):
+    if min(user_cap, profile_cap) < 1:
+        raise ValueError("Invalid graph caps")
+    cutoff = con.execute("SELECT max(event_time_offset_us) FROM history").fetchone()[0] or 0
+
+    def sql(s, label):
+        t = time.monotonic()
+        print(time.strftime("%H:%M:%S"), label, flush=True)
         con.execute(s)
-        print(time.strftime("%H:%M:%S"),f"{label}: {time.monotonic()-t:.1f}s",flush=True)
-    weight=f"""CAST(1000*(CASE h.event_type WHEN 'first_text_message' THEN 3.0 WHEN 'favorite' THEN 1.8 ELSE 1.0 END)*power(2,(h.event_time_offset_us::DOUBLE-({float(cutoff)}))/604800000000.0) AS BIGINT)"""
-    sql(f"""CREATE OR REPLACE TABLE graph_anchor_users AS
+        print(time.strftime("%H:%M:%S"), f"{label}: {time.monotonic()-t:.1f}s", flush=True)
+
+    weight = f"""CAST(1000*(CASE h.event_type WHEN 'first_text_message' THEN 3.0 WHEN 'favorite' THEN 1.8 ELSE 1.0 END)*power(2,(h.event_time_offset_us::DOUBLE-({float(cutoff)}))/604800000000.0) AS BIGINT)"""
+    sql(
+        f"""CREATE OR REPLACE TABLE graph_anchor_users AS
         WITH pairs AS (
           SELECT a.item_id AS anchor_item_id,h.user_id,a.microcat_id,a.region_id,
             max({weight}) strength,max(h.event_time_offset_us) recent,
@@ -18,9 +33,15 @@ def compute_graph(con,catalog_path=None,history_path=None,req_table="req",output
           GROUP BY 1,2,3,4
         ) SELECT * FROM pairs WHERE strength>0
         QUALIFY row_number() over(partition by anchor_item_id ORDER BY strength DESC,recent DESC,user_id)<= {user_cap}
-    ""","Graph: capped anchor users")
-    sql("""CREATE OR REPLACE TABLE graph_profile_groups AS SELECT DISTINCT user_id,microcat_id,region_id FROM graph_anchor_users""","Graph: user profiles needed")
-    sql(f"""CREATE OR REPLACE TABLE graph_profiles AS
+    """,
+        "Graph: capped anchor users",
+    )
+    sql(
+        """CREATE OR REPLACE TABLE graph_profile_groups AS SELECT DISTINCT user_id,microcat_id,region_id FROM graph_anchor_users""",
+        "Graph: user profiles needed",
+    )
+    sql(
+        f"""CREATE OR REPLACE TABLE graph_profiles AS
         WITH pairs AS (
           SELECT h.user_id,h.item_id,g.microcat_id,g.region_id,
           max({weight}) strength,max(h.event_time_offset_us) recent,
@@ -30,8 +51,11 @@ def compute_graph(con,catalog_path=None,history_path=None,req_table="req",output
           GROUP BY 1,2,3,4
         ) SELECT * FROM pairs WHERE strength>0
         QUALIFY row_number() over(partition by user_id,microcat_id,region_id ORDER BY strength DESC,recent DESC,item_id)<= {profile_cap}
-    ""","Graph: capped profiles and contact events")
-    sql("""CREATE OR REPLACE TABLE graph_candidates AS
+    """,
+        "Graph: capped profiles and contact events",
+    )
+    sql(
+        """CREATE OR REPLACE TABLE graph_candidates AS
         WITH edges AS (
           SELECT a.anchor_item_id,p.item_id,
               sum(CAST(a.strength::DOUBLE*p.strength*power(2,-abs(a.recent::DOUBLE-p.recent)/259200000000.0) AS HUGEINT)) AS strength,
@@ -50,5 +74,10 @@ def compute_graph(con,catalog_path=None,history_path=None,req_table="req",output
           WHERE e.strength>0
         ) SELECT *,row_number() over(partition by anchor_item_id ORDER BY score DESC,item_id) AS rank
         FROM norm QUALIFY rank<=200
-    ""","Graph: directional co-visitation top200")
-    print(f"Graph: {con.execute('SELECT count(*) FROM graph_candidates').fetchone()[0]:,} edges, anchor user cap {user_cap}, profile cap {profile_cap}",flush=True)
+    """,
+        "Graph: directional co-visitation top200",
+    )
+    print(
+        f"Graph: {con.execute('SELECT count(*) FROM graph_candidates').fetchone()[0]:,} edges, anchor user cap {user_cap}, profile cap {profile_cap}",
+        flush=True,
+    )
